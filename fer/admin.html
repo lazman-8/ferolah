@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FÉROLA CREATIONS | Product Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--green:#123d2e;--green-2:#1d5942;--paper:#fffaf0;--cream:#f2ead8;--ink:#17271f;--muted:#65746b;--line:#d8dfd5;--red:#a63d32;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:var(--ink);font:400 15px/1.55 "DM Sans",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}header{background:var(--green);color:var(--paper);padding:24px max(22px,calc((100vw - 1180px)/2)) 22px}.head{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:600 25px Fraunces,Georgia,serif}.head p{margin:3px 0 0;color:#d0dfd3;font-size:13px}.head-mark{font:600 12px "DM Sans",sans-serif;letter-spacing:1px;text-transform:uppercase;border:1px solid #6b8a78;border-radius:4px;padding:7px 10px}.layout{max-width:1180px;margin:0 auto;padding:28px 22px 56px}.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px;flex-wrap:wrap}.bar h1{font:600 34px/1.1 Fraunces,Georgia,serif;margin:0 0 5px}.bar p{margin:0;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--green);border-radius:5px;background:var(--green);color:#fff;padding:10px 15px;font-weight:700}.btn:hover{background:var(--green-2)}.btn.secondary{background:transparent;color:var(--green)}.btn.secondary:hover{background:#e8eee8}.btn.danger{border-color:#e2c7c2;background:#fff8f6;color:var(--red)}.btn.small{padding:7px 10px;font-size:13px}.notice{border-left:3px solid #c29139;background:#fff8e9;padding:12px 15px;margin:0 0 22px;color:#564a32}.notice b{display:block;color:#352d1d;margin-bottom:2px}.workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:24px;align-items:start}.section-title{font:600 22px Fraunces,Georgia,serif;margin:0 0 12px}.products{border-top:1px solid var(--line)}.product{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.thumb{width:68px;height:68px;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:var(--cream)}.thumb.empty{display:grid;place-items:center;color:var(--green);font:600 23px Fraunces,Georgia,serif}.product-name{font-weight:700}.product-meta{color:var(--muted);font-size:13px}.product-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.empty-state{padding:28px 8px;color:var(--muted)}.editor{background:#fff;border:1px solid var(--line);border-radius:6px;padding:19px;position:sticky;top:18px}.editor h2{font:600 22px Fraunces,Georgia,serif;margin:0 0 4px}.hint{margin:0 0 14px;color:var(--muted);font-size:13px}.field{margin:0 0 12px}.field label,.label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}.field input,.field textarea,.field select{display:block;width:100%;border:1px solid #cbd4ca;border-radius:4px;background:#fff;padding:9px 10px;color:var(--ink)}.field textarea{min-height:84px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #8bb39a;outline-offset:1px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}.check input{width:16px;height:16px;accent-color:var(--green)}.photos{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 13px}.photo{position:relative}.photo img{width:66px;height:66px;display:block;object-fit:cover;border:1px solid var(--line);border-radius:4px}.photo button{position:absolute;right:3px;top:3px;border:0;border-radius:3px;background:#fff;color:var(--red);font-weight:700;padding:1px 5px}.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.status{min-height:24px;margin-top:10px;color:var(--green-2);font-size:13px}.status.error{color:var(--red)}.footer-note{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.hide{display:none!important}@media(max-width:820px){.workspace{grid-template-columns:1fr}.editor{position:static}.bar h1{font-size:30px}}@media(max-width:520px){header{padding:20px 17px}.layout{padding:22px 16px 40px}.head-mark{display:none}.product{grid-template-columns:54px minmax(0,1fr)}.thumb{width:54px;height:54px}.product-actions{grid-column:2;justify-content:flex-start}.twocol{grid-template-columns:1fr;gap:0}}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.section-title{margin:0}
+body.locked header,body.locked main{display:none}
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:var(--green);overflow:auto}body:not(.locked) .gate{display:none}
+.gate-card{width:100%;max-width:400px;background:var(--paper);border-radius:8px;padding:28px 26px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.gate-brand{font:600 22px Fraunces,Georgia,serif;color:var(--green);margin-bottom:14px}
+.gate-card h1{font:600 28px/1.15 Fraunces,Georgia,serif;margin:0 0 6px}.gate-card p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.gate .btn{width:100%;padding:12px 15px}.gate .status{min-height:22px}.gate .status.error{color:var(--red)}.gate .status.ok{color:var(--green-2)}
+.gate-foot{margin:14px 0 0!important;font-size:13px!important}.linklike{color:var(--green-2);text-decoration:underline;font-weight:700;cursor:pointer;background:none;border:0;padding:0;font:inherit;font-weight:700}
+.who{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}.who-name{font-weight:700;font-size:14px}.role-pill{font-size:12px;border:1px solid #6b8a78;border-radius:99px;padding:2px 10px;color:#d0dfd3}
+.who .btn.secondary{color:var(--paper);border-color:#6b8a78}.who .btn.secondary:hover{background:var(--green-2)}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(18,61,46,.55);display:grid;place-items:start center;padding:24px 14px;overflow:auto}
+.sheet{width:100%;max-width:720px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.sheet h2{font:600 24px Fraunces,Georgia,serif;margin:0}
+.sheet h3{font:600 18px Fraunces,Georgia,serif;margin:24px 0 8px;padding-top:18px;border-top:1px solid var(--line)}.sheet-head+#panel-body h3:first-child{border:0;padding-top:0;margin-top:14px}
+.muted{color:var(--muted)}.small{font-size:13px}.pill{font-size:12px;font-weight:700;background:#e8eee8;color:var(--green);border-radius:99px;padding:1px 8px}.pill.off{background:#f6e3df;color:var(--red)}
+.member{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:8px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.member select{border:1px solid #cbd4ca;border-radius:4px;padding:8px;background:#fff}.m-actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.m-actions:empty{display:none}
+.creds{border-left:3px solid #c29139;background:#fff8e9;padding:10px 13px;margin:10px 0;font-size:14px;color:#564a32}.creds code{font:600 14px ui-monospace,Menlo,monospace;background:#fff;border:1px solid #e6d9b8;padding:1px 6px;border-radius:3px;user-select:all}
+.logwrap{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:4px}.log{width:100%;border-collapse:collapse;font-size:13px}.log th,.log td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}.log th{background:#f3f5ef;position:sticky;top:0}
+.xfer{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:520px){.member{grid-template-columns:1fr}.who-name{display:none}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 20px}.tabs button{border:0;background:transparent;padding:10px;font-weight:700;color:var(--muted)}.tabs button.on{background:var(--green);color:#fff}.tabs button:not(.on):hover{background:#e8eee8}
+</style>
+</head>
+<body class="locked">
+<div id="gate" class="gate"><div class="gate-card"><div class="gate-brand">FÉROLA CREATIONS</div>
+<div class="tabs hide" id="g-tabs" role="tablist"><button type="button" data-view="signin" role="tab">Sign in</button><button type="button" data-view="signup" role="tab">Sign up</button></div>
+<h1 id="gate-title">Sign in</h1><p id="gate-sub"></p>
+<form id="gate-form" novalidate>
+<div class="field hide" id="g-name-wrap"><label for="g-name">Your name</label><input id="g-name" maxlength="60" autocomplete="name"></div>
+<div class="field"><label for="g-user">Username</label><input id="g-user" maxlength="30" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+<div class="field"><label for="g-pass">Password</label><input id="g-pass" type="password" autocomplete="current-password"></div>
+<div class="field hide" id="g-pass2-wrap"><label for="g-pass2">Confirm password</label><input id="g-pass2" type="password" autocomplete="new-password"></div>
+<button class="btn" id="g-submit" type="submit">Sign in</button><div class="status error" id="g-msg" role="alert"></div></form>
+<p class="gate-foot" id="g-foot"></p></div></div>
+<div id="panel" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="panel-title"><div class="sheet"><div class="sheet-head"><h2 id="panel-title">Account</h2><button class="btn secondary small" id="panel-close" type="button">Close</button></div><div id="panel-body"></div></div></div>
+<header><div class="head"><div><div class="brand">FÉROLA CREATIONS</div><p>Product administration</p></div><div class="who hide" id="who"><span class="who-name" id="who-name"></span><span class="role-pill" id="who-role"></span><button class="btn secondary small" id="team-btn" type="button">Account</button><button class="btn secondary small" id="signout" type="button">Sign out</button></div></div></header>
+<main class="layout">
+<section class="bar"><div><h1>Products</h1><p id="file-label">Open your current storefront HTML to get started.</p></div><div class="actions"><label class="btn secondary" for="site-file">Open storefront</label><input id="site-file" class="hide" type="file" accept=".html,text/html"><button class="btn" id="export" disabled>Export updated site</button></div></section>
+<div class="notice"><b>How publishing works</b>For instant updates, open both pages from the same website origin in one browser. Export and upload the updated HTML to publish changes for visitors. Sign in with your own account. What each person can do depends on their role, and key actions are recorded.</div>
+<div class="workspace">
+<section><div class="list-head"><h2 class="section-title">Product list <span id="count"></span></h2><button class="btn small" id="add-product" type="button">Add product</button></div><div id="products" class="products"><div class="empty-state">Choose your storefront HTML to load its products.</div></div></section>
+<form id="editor" class="editor hide">
+<h2 id="form-title">Add product</h2><p class="hint">Product information appears in your storefront after you export it.</p>
+<div class="field"><label for="name">Product name</label><input id="name" required maxlength="120" placeholder="e.g. Personalised name bottle"></div>
+<div class="field"><label for="category">Category</label><input id="category" list="categories" required placeholder="Choose or type a category"><datalist id="categories"></datalist></div>
+<div class="field"><label for="description">Description</label><textarea id="description" placeholder="Describe the product and personalisation options"></textarea></div>
+<div class="twocol"><div class="field"><label for="price">Price in naira (optional)</label><input id="price" type="number" min="0" step="1" placeholder="Leave blank for price on request"></div><div class="field"><label for="time">Production timeline</label><input id="time" placeholder="e.g. 5 to 7 working days"></div></div>
+<div class="field"><label for="variants">Sizes / variants</label><input id="variants" placeholder="e.g. Small: 5000, Large: 8000"></div>
+<div class="field"><label for="options">Personalisation options</label><input id="options" placeholder="e.g. Name, wording, colour"></div>
+<label class="check"><input id="available" type="checkbox" checked> Available for sale</label>
+<label class="check"><input id="sample" type="checkbox"> Mark photo as a sample image</label>
+<div class="field"><span class="label">Product photos</span><div id="photos" class="photos"></div><input id="photo-files" type="file" accept="image/*" multiple></div>
+<div class="editor-actions"><button class="btn" type="submit">Save product</button><button class="btn secondary" id="cancel" type="button">Cancel</button></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+</form>
+</div>
+<div class="footer-note">Product photos are embedded into the exported HTML. Store a backup of each exported version so you can restore it later.</div>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+let sourceHtml='',storeData=null,imageMap={},editingId=null,photoUrls=[];
+const status=(message,isError=false)=>{const node=$('#status');node.textContent=message;node.classList.toggle('error',isError)};
+function imageSrc(id){return typeof id==='string'&&id.startsWith('data:')?id:(imageMap[id]||'')}
+function storageKey(data){return 'fc-store-data:'+encodeURIComponent(data.cfg?.site||data.cfg?.wa||'ferola-creations')}
+function persistData(){try{localStorage.setItem(storageKey(storeData),JSON.stringify(storeData));status('Saved in this browser. The storefront updates immediately when both pages share this browser origin.')}catch(error){status('Browser storage is unavailable. Export updated site to keep changes.',true)}}
+function render(){const root=$('#products');if(!storeData){root.innerHTML='<div class="empty-state">Choose your storefront HTML to load its products.</div>';$('#count').textContent='';$('#export').disabled=true;return}
+const products=storeData.products||[];$('#count').textContent='('+products.length+')';$('#export').disabled=!can('export');$('#categories').innerHTML=(storeData.cats||[]).map(category=>`<option value="${esc(category)}"></option>`).join('');
+root.innerHTML=products.length?products.map(product=>{const src=product.images?.[0]?imageSrc(product.images[0]):'';return `<article class="product"><div>${src?`<img class="thumb" src="${src}" alt="">`:`<div class="thumb empty">${esc((product.name||'P').slice(0,1))}</div>`}</div><div><div class="product-name">${esc(product.name)}</div><div class="product-meta">${esc(product.cat||'Uncategorised')} · ${product.price===''||product.price==null?'Price on request':'₦'+Number(product.price).toLocaleString()}${product.avail===false?' · Unavailable':''}</div></div><div class="product-actions"><button class="btn secondary small" type="button" data-edit="${esc(product.id)}">Edit</button>${can('delete')?`<button class="btn danger small" type="button" data-delete="${esc(product.id)}">Delete</button>`:''}</div></article>`}).join(''):'<div class="empty-state">No products yet. Add your first product in the form.</div>';
+root.querySelectorAll('[data-edit]').forEach(button=>button.addEventListener('click',()=>editProduct(button.dataset.edit)));
+root.querySelectorAll('[data-delete]').forEach(button=>button.addEventListener('click',()=>deleteProduct(button.dataset.delete)));
+}
+function openEditor(product=null){if(!can('edit'))return;editingId=product?.id||null;photoUrls=[...(product?.images||[])];$('#form-title').textContent=product?'Edit product':'Add product';$('#name').value=product?.name||'';$('#category').value=product?.cat||storeData.cats?.[0]||'';$('#description').value=product?.desc||'';$('#price').value=product?.price??'';$('#time').value=product?.time||'';$('#variants').value=product?.variants||'';$('#options').value=product?.opts||'';$('#available').checked=product?.avail!==false;$('#sample').checked=!!product?.sample;$('#editor').classList.remove('hide');status('');renderPhotos();$('#name').focus()}
+function renderPhotos(){$('#photos').innerHTML=photoUrls.map((url,index)=>{const src=imageSrc(url);return src?`<div class="photo"><img src="${src}" alt="Product photo ${index+1}"><button type="button" data-remove-photo="${index}" aria-label="Remove photo">×</button></div>`:`<div class="photo"><div class="thumb empty">Photo</div><button type="button" data-remove-photo="${index}" aria-label="Remove photo">×</button></div>`}).join('');$('#photos').querySelectorAll('[data-remove-photo]').forEach(button=>button.addEventListener('click',()=>{photoUrls.splice(Number(button.dataset.removePhoto),1);renderPhotos()}))}
+function editProduct(id){const product=storeData.products.find(item=>item.id===id);if(product)openEditor(product)}
+function deleteProduct(id){if(!can('delete'))return;const product=storeData.products.find(item=>item.id===id);if(!product||!confirm(`Delete "${product.name}" from this storefront?`))return;logAct('Deleted product',product.name);storeData.products=storeData.products.filter(item=>item.id!==id);persistData();render()}
+function readImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error('Could not read '+file.name));reader.onload=()=>{const image=new Image();image.onerror=()=>reject(new Error('Could not open '+file.name));image.onload=()=>{const max=1400,scale=Math.min(1,max/Math.max(image.width,image.height)),canvas=document.createElement('canvas');canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/webp',.84))};image.src=reader.result};reader.readAsDataURL(file)})}
+$('#site-file').addEventListener('change',async event=>{const file=event.target.files[0];if(!file)return;try{const text=await file.text(),doc=new DOMParser().parseFromString(text,'text/html'),dataNode=doc.querySelector('#data'),codeNode=doc.querySelector('#code');if(!dataNode||!codeNode)throw new Error('That file does not look like the FÉROLA CREATIONS storefront.');const parsed=JSON.parse(dataNode.textContent);if(!Array.isArray(parsed.products)||!Array.isArray(parsed.cats))throw new Error('The storefront product data is incomplete.');sourceHtml=text;storeData=parsed;try{const saved=JSON.parse(localStorage.getItem(storageKey(parsed))||'null');if(saved&&Array.isArray(saved.products)&&Array.isArray(saved.cats))storeData=saved}catch{}imageMap={};const match=codeNode.textContent.match(/const IMG=(\{[\s\S]*?\});/);if(match)try{imageMap=JSON.parse(match[1])}catch{}$('#file-label').textContent=`Loaded ${file.name}. Export after making your changes.`;$('#editor').classList.add('hide');render()}catch(error){status(error.message,true);$('#file-label').textContent='Could not open that storefront file.'}event.target.value=''});
+$('#photo-files').addEventListener('change',async event=>{const files=[...event.target.files];if(!files.length)return;status('Preparing product photos...');try{for(const file of files)photoUrls.push(await readImage(file));renderPhotos();status(`${files.length} photo${files.length===1?'':'s'} added.`)}catch(error){status(error.message,true)}event.target.value=''});
+$('#editor').addEventListener('submit',event=>{event.preventDefault();if(!storeData||!can('edit'))return;const name=$('#name').value.trim(),category=$('#category').value.trim(),rawPrice=$('#price').value;if(!name||!category){status('Enter a product name and category.',true);return}const price=rawPrice===''?'':Number(rawPrice);if(price!==''&&(!Number.isFinite(price)||price<0)){status('Enter a valid non-negative price.',true);return}const product={id:editingId||'p'+Date.now(),name,cat:category,desc:$('#description').value.trim(),price,variants:$('#variants').value.trim(),opts:$('#options').value.trim(),time:$('#time').value.trim(),avail:$('#available').checked,images:[...photoUrls],sample:$('#sample').checked};const index=storeData.products.findIndex(item=>item.id===editingId);logAct(index<0?'Added product':'Edited product',name);if(index<0)storeData.products.push(product);else storeData.products[index]=product;if(!storeData.cats.includes(category))storeData.cats.push(category);$('#editor').classList.add('hide');editingId=null;persistData();render()});
+$('#cancel').addEventListener('click',()=>{$('#editor').classList.add('hide');editingId=null});
+$('#add-product').addEventListener('click',()=>{if(storeData)openEditor();else $('#file-label').textContent='Open your current storefront first.'});
+$('#export').addEventListener('click',()=>{if(!sourceHtml||!storeData||!can('export'))return;const dataNode=document.createElement('script');dataNode.id='data';dataNode.type='application/json';dataNode.textContent=JSON.stringify(storeData).replace(/</g,'\\u003c');const match=sourceHtml.match(/<script id="data" type="application\/json">[\s\S]*?<\/script>/);if(!match){status('Could not find the storefront product data to update.',true);return}const updated=sourceHtml.replace(match[0],dataNode.outerHTML);const blob=new Blob([updated],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='ferola-creations-updated.html';document.body.appendChild(link);link.click();link.remove();logAct('Exported updated site',(storeData.products||[]).length+' products');setTimeout(()=>URL.revokeObjectURL(url),1000);$('#file-label').textContent='Updated storefront exported. Upload that HTML file to publish your changes.'});
+/* ===== Team accounts, roles and sessions ===== */
+const ROLES={
+ owner:{label:'Owner',note:'everything, including managing the team',can:['edit','delete','export','team']},
+ editor:{label:'Editor',note:'add, edit and delete products, and export the site',can:['edit','delete','export']},
+ assistant:{label:'Assistant',note:'add and edit products only',can:['edit']}
+};
+const ACC_KEY='fc-admin-accounts',LOG_KEY='fc-admin-log',LOCK_KEY='fc-admin-lock',SES_KEY='fc-admin-session',IDLE_MS=30*60*1000,ITER=150000;
+let me=null,sesExp=0,lastTouch=0,panelNote='',forcedPw=false;
+const can=perm=>!!me&&(ROLES[me.role]?.can||[]).includes(perm);
+const lsGet=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v==null?fallback:v}catch{return fallback}};
+const lsSet=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+const accounts=()=>{const a=lsGet(ACC_KEY,null);return a&&Array.isArray(a.users)?a:{users:[]}};
+const saveAccounts=users=>lsSet(ACC_KEY,{users});
+const isOwner=()=>{const f=accounts().users.find(x=>x.id===me?.id);return !!f&&!f.disabled&&!f.pending&&f.role==='owner'};
+const cleanUser=u=>u&&typeof u.id==='string'&&typeof u.name==='string'&&/^[a-z0-9._-]{3,30}$/.test(u.username)&&ROLES[u.role]&&/^[A-Za-z0-9+\/=]{16,64}$/.test(u.salt)&&/^[A-Za-z0-9+\/=]{20,64}$/.test(u.hash)&&Number.isInteger(u.iter)&&u.iter>=10000&&u.iter<=1000000?{id:u.id,name:u.name.slice(0,60),username:u.username,role:u.role,salt:u.salt,iter:u.iter,hash:u.hash,mustChange:!!u.mustChange,disabled:!!u.disabled,pending:!!u.pending,created:+u.created||0,lastLogin:+u.lastLogin||0}:null;
+const fmt=t=>t?new Date(t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}):'never';
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const toB64=u8=>btoa(String.fromCharCode(...u8));
+const fromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const same=(a,b)=>{if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0};
+async function derive(password,salt,iterations){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);return toB64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:fromB64(salt),iterations},key,256)))}
+async function makeUser({name,username,role,password,mustChange}){const salt=toB64(rnd(16));return{id:'u'+Date.now().toString(36)+toB64(rnd(4)).replace(/\W/g,''),name,username:username.toLowerCase(),role,salt,iter:ITER,hash:await derive(password,salt,ITER),mustChange:!!mustChange,disabled:false,created:Date.now(),lastLogin:0}}
+const genPw=()=>{const set='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from(rnd(12),b=>set[b%set.length]).join('')};
+const roleOpts=sel=>Object.entries(ROLES).map(([k,r])=>`<option value="${k}"${k===sel?' selected':''}>${r.label}</option>`).join('');
+function downloadJson(name,obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function logAct(action,detail=''){const log=lsGet(LOG_KEY,[]);log.unshift({t:Date.now(),u:me?me.name+' (@'+me.username+')':'Visitor',a:action,d:detail});lsSet(LOG_KEY,log.slice(0,300))}
+
+/* --- sign-in / sign-up gate --- */
+let gateView='signin',myRequest=null;
+const viewFromHash=()=>location.hash==='#signup'?'signup':'signin';
+function showGate(message='',ok=false,view){
+ document.body.classList.add('locked');
+ const first=!accounts().users.length;
+ gateView=first?'signup':(view||viewFromHash());
+ const su=gateView==='signup';
+ try{history.replaceState(null,'',first?location.pathname+location.search:'#'+gateView)}catch{}
+ $('#g-tabs').classList.toggle('hide',first);
+ document.querySelectorAll('#g-tabs [data-view]').forEach(x=>{const on=x.dataset.view===gateView;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+ $('#gate-title').textContent=first?'Create the owner account':su?'Request access':'Sign in';
+ $('#gate-sub').textContent=first?'This first account can approve teammates and manage who has access. Choose a password of at least 8 characters.':su?'Create your account. An owner has to approve it and give you a role before you can sign in.':'Sign in with your own account to manage products.';
+ $('#g-name-wrap').classList.toggle('hide',!su);$('#g-pass2-wrap').classList.toggle('hide',!su);
+ $('#g-submit').textContent=first?'Create account':su?'Request access':'Sign in';$('#g-pass').autocomplete=su?'new-password':'current-password';
+ const imp='<label class="linklike" for="g-import">Import a team file</label><input id="g-import" class="hide" type="file" accept=".json,application/json">';
+ $('#g-foot').innerHTML=first?'Already have a team file from another device? '+imp:su?'Signing up on a different device from the owner? You can send them a request file after you submit.':'Forgot your password? Ask an owner to reset it.<br>Team file from another device? '+imp;
+ $('#gate-form').reset();const m=$('#g-msg');m.textContent=message;m.classList.toggle('error',!ok);m.classList.toggle('ok',ok);
+ setTimeout(()=>$(su?'#g-name':'#g-user').focus(),30);
+}
+document.querySelectorAll('#g-tabs [data-view]').forEach(x=>x.addEventListener('click',()=>showGate('',false,x.dataset.view)));
+window.addEventListener('hashchange',()=>{if(!me&&accounts().users.length&&viewFromHash()!==gateView)showGate('',false,viewFromHash())});
+function startSession(user){
+ me=user;sesExp=Date.now()+IDLE_MS;try{sessionStorage.setItem(SES_KEY,JSON.stringify({uid:user.id,exp:sesExp}))}catch{}
+ document.body.classList.remove('locked');applyRole();logAct('Signed in');
+ if(user.mustChange){forcedPw=true;openPanel()}
+}
+const badge=()=>{const n=accounts().users.filter(x=>x.pending).length;$('#team-btn').textContent=can('team')?'Team'+(n?` (${n})`:''):'Account'};
+function applyRole(){
+ $('#who').classList.remove('hide');$('#who-name').textContent=me.name;$('#who-role').textContent=ROLES[me.role].label;
+ badge();$('#export').classList.toggle('hide',!can('export'));render();
+}
+function signOut(reason=''){
+ if(me)logAct('Signed out');
+ me=null;sesExp=0;try{sessionStorage.removeItem(SES_KEY)}catch{}
+ storeData=null;sourceHtml='';imageMap={};editingId=null;photoUrls=[];forcedPw=false;
+ $('#editor').classList.add('hide');$('#who').classList.add('hide');$('#file-label').textContent='Open your current storefront HTML to get started.';
+ closePanel();render();showGate(reason);
+}
+function touch(){if(!me)return;const now=Date.now();if(now-lastTouch<5000)return;lastTouch=now;sesExp=now+IDLE_MS;try{sessionStorage.setItem(SES_KEY,JSON.stringify({uid:me.id,exp:sesExp}))}catch{}}
+['click','keydown','input','touchstart'].forEach(ev=>document.addEventListener(ev,touch,true));
+setInterval(()=>{
+ if(!me)return;
+ const f=accounts().users.find(x=>x.id===me.id);
+ if(!f||f.disabled||f.pending)return signOut('Your access was removed. Ask an owner if this is a mistake.');
+ if(Date.now()>sesExp)return signOut('You were signed out after 30 minutes without activity.');
+ const roleChanged=f.role!==me.role;me=f;if(roleChanged)applyRole();else badge();
+},15000);
+
+const lockLeft=()=>Math.max(0,lsGet(LOCK_KEY,{n:0,until:0}).until-Date.now());
+function noteFail(){const l=lsGet(LOCK_KEY,{n:0,until:0});l.n++;if(l.n>=5)l.until=Date.now()+Math.min(900000,30000*2**(l.n-5));lsSet(LOCK_KEY,l)}
+
+$('#gate-form').addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ const msg=t=>{const m=$('#g-msg');m.textContent=t;m.classList.add('error');m.classList.remove('ok')};
+ if(!window.crypto?.subtle)return msg('This browser cannot sign you in securely. Use an up-to-date browser, and open the page over https or as a local file.');
+ const first=!accounts().users.length,uname=$('#g-user').value.trim().toLowerCase(),pw=$('#g-pass').value,btn=$('#g-submit');
+ btn.disabled=true;
+ try{
+  if(first||gateView==='signup'){
+   const name=$('#g-name').value.trim();
+   if(!name)return msg('Enter your name.');
+   if(!/^[a-z0-9._-]{3,30}$/.test(uname))return msg('Choose a username of 3 to 30 letters, numbers, dots, dashes or underscores.');
+   if(pw.length<8)return msg('Use a password of at least 8 characters.');
+   if(pw!==$('#g-pass2').value)return msg('The two passwords do not match.');
+   const users=accounts().users;
+   if(users.some(x=>x.username===uname))return msg('That username is already taken.');
+   if(first){
+    const owner=await makeUser({name,username:uname,role:'owner',password:pw});
+    if(!saveAccounts([owner]))return msg('Browser storage is unavailable, so accounts cannot be saved here.');
+    me=owner;logAct('Created the owner account');startSession(owner);
+   }else{
+    if(users.filter(x=>x.pending).length>=20)return msg('Too many requests are waiting. Ask an owner to clear them.');
+    const req=await makeUser({name,username:uname,role:'assistant',password:pw});req.pending=true;req.disabled=true;users.push(req);
+    if(!saveAccounts(users))return msg('Browser storage is unavailable, so the request could not be saved.');
+    logAct('Requested access',`${name} (@${uname})`);myRequest=req;
+    showGate('Request sent. An owner must approve it before you can sign in.',true,'signup');
+    $('#g-foot').innerHTML='Owner on another device? <button class="linklike" id="g-dl" type="button">Download your request file</button> and send it to them.';
+   }
+  }else{
+   const wait=lockLeft();
+   if(wait)return msg(`Too many attempts. Try again in ${Math.ceil(wait/1000)} seconds.`);
+   if(!uname||!pw)return msg('Enter your username and password.');
+   const list=accounts().users,user=list.find(x=>x.username===uname),hash=await derive(pw,user?.salt||'AAAAAAAAAAAAAAAAAAAAAA==',user?.iter||ITER),match=!!user&&same(hash,user.hash);
+   if(match&&user.pending)return msg('Your request is still waiting for an owner to approve it.');
+   if(match&&!user.disabled){lsSet(LOCK_KEY,{n:0,until:0});user.lastLogin=Date.now();saveAccounts(list);startSession(user)}
+   else{noteFail();msg('Incorrect username or password.')}
+  }
+ }finally{btn.disabled=false}
+});
+$('#g-foot').addEventListener('click',ev=>{if(ev.target.id==='g-dl'&&myRequest)downloadJson('ferola-signup-request.json',{app:'ferola-admin-requests',v:1,users:[myRequest]})});
+$('#g-foot').addEventListener('change',ev=>{if(ev.target.id==='g-import'&&ev.target.files[0]){importTeam(ev.target.files[0],true);ev.target.value=''}});
+
+/* --- account panel --- */
+function openPanel(){$('#panel').classList.remove('hide');$('#panel-close').classList.toggle('hide',forcedPw);renderPanel()}
+function closePanel(){$('#panel').classList.add('hide');panelNote=''}
+$('#panel-close').addEventListener('click',()=>{if(!forcedPw)closePanel()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!forcedPw&&!$('#panel').classList.contains('hide'))closePanel()});
+$('#team-btn').addEventListener('click',()=>openPanel());
+$('#signout').addEventListener('click',()=>signOut('You have been signed out.'));
+
+function renderPanel(){
+ if(!me)return;
+ let h=`<h3>Your account</h3><p class="muted small">${esc(me.name)} · @${esc(me.username)} · ${ROLES[me.role].label}: ${ROLES[me.role].note}.</p>${forcedPw?'<div class="creds">Please choose your own password before you continue.</div>':''}
+<form id="pw-form"><div class="field"><label for="pw-cur">Current password</label><input id="pw-cur" type="password" autocomplete="current-password" required></div><div class="twocol"><div class="field"><label for="pw-new">New password</label><input id="pw-new" type="password" autocomplete="new-password" required></div><div class="field"><label for="pw-new2">Confirm new password</label><input id="pw-new2" type="password" autocomplete="new-password" required></div></div><button class="btn" type="submit">Change password</button><div class="status" id="pw-msg" aria-live="polite"></div></form>`;
+ if(!forcedPw&&can('team')){
+  const users=accounts().users,legend=Object.values(ROLES).map(r=>`<b>${r.label}</b>: ${r.note}`).join('. ')+'.';
+  const pend=users.filter(x=>x.pending);
+  h+=`<h3>Sign-up requests${pend.length?` (${pend.length})`:''}</h3>${panelNote?`<div class="creds">${panelNote}</div>`:''}`+(pend.length?pend.map(u=>`<div class="member"><div><b>${esc(u.name)}</b> <span class="muted">@${esc(u.username)}</span><div class="muted small">Requested ${fmt(u.created)}</div></div><select data-reqrole="${esc(u.id)}" aria-label="Role for ${esc(u.name)}">${roleOpts('assistant')}</select><div class="m-actions"><button class="btn small" type="button" data-act="approve" data-id="${esc(u.id)}">Approve</button><button class="btn danger small" type="button" data-act="decline" data-id="${esc(u.id)}">Decline</button></div></div>`).join(''):'<p class="muted small">No one is waiting for approval.</p>')+`<h3>Team members</h3>`+users.filter(x=>!x.pending).map(u=>{const self=u.id===me.id;return `<div class="member"><div><b>${esc(u.name)}</b> <span class="muted">@${esc(u.username)}</span>${self?' <span class="pill">You</span>':''}${u.disabled?' <span class="pill off">Disabled</span>':''}${u.mustChange?' <span class="pill">Password not set yet</span>':''}<div class="muted small">Last sign-in: ${fmt(u.lastLogin)}</div></div><select data-role="${esc(u.id)}" aria-label="Role for ${esc(u.name)}"${self?' disabled':''}>${roleOpts(u.role)}</select><div class="m-actions">${self?'':`<button class="btn secondary small" type="button" data-act="reset" data-id="${esc(u.id)}">Reset password</button><button class="btn secondary small" type="button" data-act="toggle" data-id="${esc(u.id)}">${u.disabled?'Enable':'Disable'}</button><button class="btn danger small" type="button" data-act="remove" data-id="${esc(u.id)}">Remove</button>`}</div></div>`}).join('');
+  h+=`<h3>Add someone yourself</h3><form id="add-form"><div class="twocol"><div class="field"><label for="a-name">Full name</label><input id="a-name" maxlength="60" required></div><div class="field"><label for="a-user">Username</label><input id="a-user" maxlength="30" autocapitalize="none" spellcheck="false" required></div></div><div class="twocol"><div class="field"><label for="a-role">Role</label><select id="a-role">${roleOpts('editor')}</select></div><div class="field"><label for="a-pass">Temporary password</label><input id="a-pass" value="${genPw()}" autocomplete="off" required></div></div><p class="muted small">${legend}</p><button class="btn" type="submit">Add team member</button><div class="status" id="add-msg" aria-live="polite"></div></form>`;
+  const log=lsGet(LOG_KEY,[]).slice(0,60);
+  h+=`<h3>Recent activity</h3><p class="muted small">Recorded in this browser only.</p><div class="logwrap">${log.length?`<table class="log"><thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead><tbody>${log.map(x=>`<tr><td>${fmt(x.t)}</td><td>${esc(x.u)}</td><td>${esc(x.a)}${x.d?' · '+esc(x.d):''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty-state">Nothing recorded yet.</div>'}</div><div class="xfer"><button class="btn secondary small" type="button" data-act="clear-log">Clear activity</button></div>`;
+  h+=`<h3>Use these accounts on another device</h3><p class="muted small">Accounts are stored in this browser. Export a team file and import it on the other device's sign-in screen. People who signed up on another device can send you a request file to import here; export a team file again after approving them. The file holds scrambled passwords, not the passwords themselves, but keep it private.</p><div class="xfer"><button class="btn secondary small" type="button" data-act="export-team">Export team file</button><label class="btn secondary small" for="import-team">Import team file</label><input id="import-team" class="hide" type="file" accept=".json,application/json"><label class="btn secondary small" for="import-req">Import sign-up requests</label><input id="import-req" class="hide" type="file" accept=".json,application/json"></div>`;
+ }
+ $('#panel-title').textContent=forcedPw?'Choose your password':(can('team')?'Team and account':'Your account');
+ $('#panel-body').innerHTML=h;badge();
+}
+$('#panel-body').addEventListener('submit',async ev=>{
+ ev.preventDefault();const id=ev.target.id;
+ if(id==='pw-form'){
+  const msg=t=>{$('#pw-msg').textContent=t;$('#pw-msg').classList.add('error')},cur=$('#pw-cur').value,n1=$('#pw-new').value;
+  if(n1.length<8)return msg('Use at least 8 characters.');
+  if(n1!==$('#pw-new2').value)return msg('The new passwords do not match.');
+  const list=accounts().users,u=list.find(x=>x.id===me.id);if(!u)return;
+  if(!same(await derive(cur,u.salt,u.iter),u.hash))return msg('Your current password is incorrect.');
+  if(n1===cur)return msg('Choose a password different from the current one.');
+  u.salt=toB64(rnd(16));u.iter=ITER;u.hash=await derive(n1,u.salt,ITER);u.mustChange=false;saveAccounts(list);me=u;logAct('Changed own password');
+  if(forcedPw){forcedPw=false;closePanel()}else{renderPanel();$('#pw-msg').classList.remove('error');$('#pw-msg').textContent='Password changed.'}
+ }
+ if(id==='add-form'){
+  if(!isOwner())return;
+  const msg=t=>{$('#add-msg').textContent=t;$('#add-msg').classList.add('error')},name=$('#a-name').value.trim(),uname=$('#a-user').value.trim().toLowerCase(),role=$('#a-role').value,pw=$('#a-pass').value;
+  if(!name||!/^[a-z0-9._-]{3,30}$/.test(uname))return msg('Enter a name, and a username of 3 to 30 letters, numbers, dots, dashes or underscores.');
+  if(pw.length<8)return msg('The temporary password needs at least 8 characters.');
+  if(!ROLES[role])return;
+  const list=accounts().users;if(list.some(x=>x.username===uname))return msg('That username is already taken.');
+  list.push(await makeUser({name,username:uname,role,password:pw,mustChange:true}));saveAccounts(list);
+  logAct('Added team member',`${name} (@${uname}) as ${ROLES[role].label}`);
+  panelNote=`<b>${esc(name)} can now sign in.</b> Username <code>${esc(uname)}</code>, temporary password <code>${esc(pw)}</code>. Share this privately. They will choose their own password at first sign-in. If they work on a different device, send them a team file too.`;
+  renderPanel();
+ }
+});
+$('#panel-body').addEventListener('click',async ev=>{
+ const b=ev.target.closest('[data-act]');if(!b||!isOwner())return;
+ const act=b.dataset.act,list=accounts().users,u=list.find(x=>x.id===b.dataset.id);
+ if(act==='export-team'){downloadJson('ferola-admin-team.json',{app:'ferola-admin-team',v:1,users:list});logAct('Exported team file');return}
+ if(act==='clear-log'){if(confirm('Clear the activity record in this browser?')){lsSet(LOG_KEY,[]);logAct('Cleared the activity record');renderPanel()}return}
+ if(!u||u.id===me.id)return;
+ if(act==='approve'){
+  const sel=document.querySelector(`[data-reqrole="${u.id}"]`),role=ROLES[sel?.value]?sel.value:'assistant';
+  u.pending=false;u.disabled=false;u.mustChange=false;u.role=role;saveAccounts(list);logAct('Approved sign-up',`@${u.username} as ${ROLES[role].label}`);
+  panelNote=`<b>${esc(u.name)} is approved as ${ROLES[role].label}.</b> They can sign in with the password they chose. If they signed up on another device, export a team file and send it to them.`;
+ }else if(act==='decline'){
+  if(!confirm(`Decline ${u.name}'s request?`))return;
+  saveAccounts(list.filter(x=>x.id!==u.id));logAct('Declined sign-up',`@${u.username}`);panelNote='';
+ }else if(act==='reset'){
+  const pw=genPw();u.salt=toB64(rnd(16));u.iter=ITER;u.hash=await derive(pw,u.salt,ITER);u.mustChange=true;saveAccounts(list);logAct('Reset password',`@${u.username}`);
+  panelNote=`<b>New password for ${esc(u.name)}:</b> <code>${esc(pw)}</code>. Share it privately. They will choose their own at next sign-in.`;
+ }else if(act==='toggle'){
+  u.disabled=!u.disabled;saveAccounts(list);logAct(u.disabled?'Disabled account':'Enabled account',`@${u.username}`);panelNote='';
+ }else if(act==='remove'){
+  if(!confirm(`Remove ${u.name}? They will no longer be able to sign in.`))return;
+  saveAccounts(list.filter(x=>x.id!==u.id));logAct('Removed account',`@${u.username}`);panelNote='';
+ }
+ renderPanel();
+});
+$('#panel-body').addEventListener('change',ev=>{
+ if(!isOwner())return;
+ const s=ev.target.closest('[data-role]');
+ if(s){const list=accounts().users,u=list.find(x=>x.id===s.dataset.role);if(u&&u.id!==me.id&&ROLES[s.value]){u.role=s.value;saveAccounts(list);logAct('Changed role',`@${u.username} to ${ROLES[u.role].label}`);panelNote='';renderPanel()}return}
+ if(ev.target.id==='import-team'&&ev.target.files[0]){importTeam(ev.target.files[0],false);ev.target.value=''}
+ if(ev.target.id==='import-req'&&ev.target.files[0]){importRequests(ev.target.files[0]);ev.target.value=''}
+});
+async function importTeam(file,inGate){
+ const fail=t=>inGate?showGate(t):(panelNote=esc(t),renderPanel());
+ try{
+  const d=JSON.parse(await file.text());
+  const users=(d&&d.app==='ferola-admin-team'&&Array.isArray(d.users)?d.users:[]).map(cleanUser).filter(Boolean);
+  if(!users.some(u=>u.role==='owner'&&!u.disabled&&!u.pending))return fail('That does not look like a valid team file.');
+  if((!inGate||accounts().users.length)&&!confirm('Replace every account in this browser with the ones in this file?'))return;
+  if(!saveAccounts(users))return fail('Browser storage is unavailable, so the team file could not be saved.');
+  if(inGate)return showGate('Team imported. Sign in with your usual details.',true,'signin');
+  logAct('Imported team file');
+  const f=users.find(x=>x.id===me.id);
+  if(!f||f.disabled||f.pending)return signOut('Accounts were replaced. Please sign in again.');
+  me=f;applyRole();panelNote='Team file imported.';renderPanel();
+ }catch{fail('That file could not be read.')}
+}
+async function importRequests(file){
+ try{
+  const d=JSON.parse(await file.text()),list=accounts().users;
+  const incoming=(d&&d.app==='ferola-admin-requests'&&Array.isArray(d.users)?d.users:[]).map(cleanUser).filter(Boolean);
+  let added=0;
+  for(const u of incoming){
+   if(list.some(x=>x.id===u.id||x.username===u.username)||list.filter(x=>x.pending).length>=20)continue;
+   list.push({...u,role:'assistant',pending:true,disabled:true,mustChange:false,lastLogin:0});added++;
+  }
+  if(added){saveAccounts(list);logAct('Imported sign-up requests',String(added))}
+  panelNote=added?`Imported ${added} sign-up request${added===1?'':'s'}. Approve them below.`:'No new requests were found in that file.';renderPanel();
+ }catch{panelNote='That file could not be read.';renderPanel()}
+}
+function boot(){
+ let s=null;try{s=JSON.parse(sessionStorage.getItem(SES_KEY))}catch{}
+ const u=s&&accounts().users.find(x=>x.id===s.uid&&!x.disabled);
+ if(u&&s.exp>Date.now()){me=u;sesExp=s.exp;document.body.classList.remove('locked');applyRole();if(u.mustChange){forcedPw=true;openPanel()}}
+ else showGate(s?'Your session has ended. Please sign in again.':'');
+}
+render();
+boot();
+</script>
+</body>
+</html>
